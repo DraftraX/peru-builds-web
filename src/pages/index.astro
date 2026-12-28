@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Escena from '../components/Escena.astro';
+import Intencion from '../components/Intencion.astro';
+import Calle from '../components/Calle.astro';
+import Relieve from '../components/Relieve.astro';
+---
+<Base titulo="Peru Builds | Inmobiliaria en Trujillo y Tarapoto" descripcion="Compra, venta y alquiler de propiedades en el Perú con asesoría personalizada. Sede central en Trujillo y en expansión en Tarapoto.">
+  <section class="ancho portada">
+    <div>
+      <h1>Tu espacio, tu inversión, <em>tu futuro.</em></h1>
+      <p class="entrada">Compra, venta y alquiler de propiedades. Desde Trujillo, y ahora creciendo en Tarapoto.</p>
+      <div class="acciones">
+        <a class="boton" href="/contacto/">Contar lo que busco</a>
+        <a class="boton boton--borde" href="#necesitas">Ver cómo ayudamos</a>
+      </div>
+    </div>
+    <Escena />
+  </section>
+
+  <section class="ancho seccion" id="necesitas">
+    <h2>¿Qué necesitas hacer?</h2>
+    <Intencion />
+  </section>
+
+  <section class="ancho seccion calle-seccion">
+    <h2>Una calle, cuatro formas de empezar</h2>
+    <p class="entrada">Departamentos, casas, edificios residenciales y terrenos.</p>
+    <Calle />
+  </section>
+
+  <section class="ancho seccion">
+    <h2>De la costa a la selva</h2>
+    <p class="entrada">Nuestra sede está en Trujillo. Estamos llevando la asesoría a Tarapoto, en la región San Martín.</p>
+    <Relieve />
+  </section>
+</Base>
+
+<style>
+  .portada { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
+  h1 em { font-style: normal; color: var(--mar-texto); display: block; }
+  .entrada { margin-top: 1.2rem; }
+  .calle-seccion { border-block: 1px solid var(--linea); }
+  @media (max-width: 58rem) { .portada { grid-template-columns: 1fr; } }
+</style>

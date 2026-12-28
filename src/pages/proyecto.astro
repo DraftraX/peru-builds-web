@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Corte from '../components/Corte.astro';
+---
+<Base titulo="Proyecto residencial en Trujillo | Peru Builds" descripcion="Proyecto residencial de Peru Builds en Trujillo. Consulta por información y recorre qué revisar en cada ambiente de una vivienda.">
+  <section class="ancho cartel">
+    <h1>Proyecto residencial en Trujillo</h1>
+    <div>
+      <p class="entrada">Todavía no publicamos los detalles. Si te interesa, prepara tu consulta.</p>
+      <dl>
+        <div><dt>Ciudad</dt><dd>Trujillo, Perú</dd></div>
+        <div><dt>Tipo</dt><dd>Residencial</dd></div>
+      </dl>
+      <div class="acciones"><a class="boton" href="/contacto/?interes=comprar&amp;ciudad=Trujillo">Solicitar información</a></div>
+    </div>
+  </section>
+
+  <section class="ancho seccion recorrido">
+    <h2>Recorre una casa antes de visitarla</h2>
+    <p class="entrada">Elige un ambiente y anota qué preguntar cuando veas una propiedad.</p>
+    <Corte />
+  </section>
+</Base>
+
+<style>
+  .cartel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding-block: clamp(2.5rem, 7vw, 6rem); }
+  dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 1.8rem; border-top: 2px solid var(--marino); padding-top: 1rem; }
+  dt { font-size: 0.9rem; color: #44586a; }
+  dd { font: 650 1.35rem var(--titulo); color: var(--marino); }
+  .recorrido { border-top: 1px solid var(--linea); }
+  @media (max-width: 52rem) { .cartel { grid-template-columns: 1fr; } }
+</style>

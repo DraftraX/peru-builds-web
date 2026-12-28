@@ -1,0 +1,85 @@
+---
+// Casa en corte: cada ambiente se enciende al elegirlo.
+export const ambientes = [
+  { id: 'sala', nombre: 'Sala', x: 40, y: 300, w: 300, h: 160, pregunta: '¿Cuántas personas se reunirán aquí? Mira la luz natural y la ventilación.' },
+  { id: 'cocina', nombre: 'Cocina', x: 340, y: 300, w: 260, h: 160, pregunta: 'Revisa el espacio de trabajo, los puntos de agua y gas, y dónde sale el humo.' },
+  { id: 'dormitorio', nombre: 'Dormitorio', x: 40, y: 140, w: 250, h: 160, pregunta: 'Piensa en la cama, el clóset y el ruido de la calle.' },
+  { id: 'estudio', nombre: 'Estudio', x: 290, y: 140, w: 310, h: 160, pregunta: '¿Trabajas o estudian en casa? Importan los enchufes, la señal y el silencio.' },
+  { id: 'azotea', nombre: 'Azotea', x: 40, y: 40, w: 560, h: 100, pregunta: 'Consulta qué uso está permitido y cómo está protegida contra filtraciones.' },
+];
+---
+<div class="corte" data-corte>
+  <div class="corte__dibujo" data-dibujo>
+    <svg viewBox="0 70 640 430" aria-hidden="true">
+      {ambientes.map((a) => <rect class:list={['cuarto', { activo: a.id === 'sala' }]} data-cuarto={a.id} x={a.x} y={a.y} width={a.w} height={a.h} />)}
+      <g class="muebles">
+        <!-- sala: sofá, lámpara, cuadro -->
+        <path data-cuarto="sala" class="activo" d="M76 440v-46h16v-24h130v24h16v46M92 394v26h130v-26M92 420h-16M222 420h16M84 440v14M230 440v14M290 460V350M268 350h44l-10-30h-24zM120 322h70v34h-70z" />
+        <!-- cocina: muebles altos y bajos, olla, refrigeradora -->
+        <path data-cuarto="cocina" class="" d="M356 460v-70h160v70M356 408h160M409 408v52M462 408v52M356 322h160v34H356zM409 322v34M462 322v34M392 390v-18h34v18M532 460V336h48v124M532 380h48M542 350v18M542 394v26" />
+        <!-- dormitorio -->
+        <path data-cuarto="dormitorio" class="" d="M62 300v-78M62 270h164v30M62 248h150q14 0 14 22M72 248v-16h44v16M248 300v-36h30v36M263 264v-24M254 240h18M150 164h60v40h-60z" />
+        <!-- estudio -->
+        <path data-cuarto="estudio" class="" d="M330 242h150M340 242v58M470 242v58M372 232h64v-46h-64zM404 232v10M502 300v-40h38v-44M502 260v-6M540 260v40M560 300V160h30v140M560 196h30M560 232h30M560 268h30" />
+        <!-- azotea -->
+        <path data-cuarto="azotea" class="" d="M80 140v-24h28v24M94 116c-20-6-16-30 0-24c6-20 30-8 16 6M440 140V96M560 140V96M440 100q60 26 120 0M200 140v-30h90v30M200 110l8-14h74l8 14" />
+      </g>
+      <path class="trazo muro" pathLength="1" d="M40 460V140H600V460ZM40 300H600M340 300V460M290 140V300M24 140H616M40 140V104M600 140V104" />
+      <path class="trazo muro" pathLength="1" d="M0 462H640" />
+      <path class="suelo" d="M0 464h640v36H0z" />
+    </svg>
+  </div>
+  <div class="corte__texto">
+    <div class="corte__botones" role="group" aria-label="Elegir ambiente">
+      {ambientes.map((a) => <button type="button" data-ambiente={a.id} aria-pressed={a.id === 'sala' ? 'true' : 'false'}>{a.nombre}</button>)}
+    </div>
+    <div aria-live="polite">
+      {ambientes.map((a) => (
+        <article data-ficha={a.id} class:list={{ activo: a.id === 'sala' }}>
+          <h3>{a.nombre}</h3>
+          <p>{a.pregunta}</p>
+        </article>
+      ))}
+    </div>
+    <p class="nota">Ilustración referencial. No representa un proyecto en venta.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-corte]').forEach((caja) => {
+    caja.classList.add('lista');
+    const botones = caja.querySelectorAll<HTMLButtonElement>('[data-ambiente]');
+    const elegir = (id: string) => {
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ambiente === id)));
+      caja.querySelectorAll<HTMLElement>('[data-ficha]').forEach((f) => f.classList.toggle('activo', f.dataset.ficha === id));
+      caja.querySelectorAll<SVGElement>('[data-cuarto]').forEach((c) => c.classList.toggle('activo', c.dataset.cuarto === id));
+    };
+    botones.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.ambiente ?? 'sala')));
+    // el dibujo también responde al toque; los botones cubren el teclado
+    caja.querySelectorAll<SVGElement>('rect[data-cuarto]').forEach((c) => c.addEventListener('click', () => elegir(c.dataset.cuarto ?? 'sala')));
+  });
+</script>
+
+<style>
+  .corte { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-top: 2.5rem; }
+  .corte__dibujo { background: var(--marino); padding: clamp(0.75rem, 2.5vw, 2rem); }
+  svg { width: 100%; }
+  .cuarto { fill: transparent; cursor: pointer; transition: fill 0.4s; }
+  .cuarto:hover { fill: rgb(255 255 255 / 0.1); }
+  .cuarto.activo { fill: #ffd27a; }
+  .muebles { fill: none; stroke: #9fc4d8; stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
+  .muebles path { transition: stroke 0.4s; }
+  .muebles .activo { stroke: var(--marino); }
+  .muro { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: square; pointer-events: none; }
+  .suelo { fill: var(--mar); }
+  .corte__botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  button { min-height: 44px; padding: 0.4rem 1rem; border: 2px solid var(--marino); border-radius: 3px; background: transparent; color: var(--marino); font-weight: 600; cursor: pointer; }
+  button[aria-pressed='true'] { background: var(--marino); color: #fff; }
+  article { margin-top: 1.5rem; }
+  .lista article { display: none; min-height: 8.5rem; }
+  .lista article.activo { display: block; }
+  h3 { font-size: 2rem; margin-bottom: 0.5rem; }
+  .nota { margin-top: 1rem; }
+  @media (max-width: 54rem) { .corte { grid-template-columns: 1fr; } }
+  @media (scripting: none) { .corte__botones { display: none; } }
+</style>

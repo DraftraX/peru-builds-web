@@ -1,0 +1,69 @@
+---
+// Ilustración propia: una casa de costa y una de selva, con luz según la hora.
+import Trujillo from './CasaTrujillo.astro';
+import Tarapoto from './CasaTarapoto.astro';
+---
+<figure class="escena" data-escena data-ciudad="trujillo">
+  <div class="escena__marco">
+    <svg viewBox="0 0 720 600" role="img" aria-labelledby="escena-t" data-dibujo>
+      <title id="escena-t">Ilustración de una casa en Trujillo, junto al mar</title>
+      <rect class="cielo" width="720" height="600" />
+      <g class="estrellas">
+        {[[60,70],[130,150],[210,48],[300,110],[390,40],[470,130],[560,60],[650,170],[690,80],[95,230],[520,215],[350,185]].map(([x,y], i) => (
+          <circle cx={x} cy={y} r={i % 3 === 0 ? 2.4 : 1.5} />
+        ))}
+      </g>
+      <circle class="astro" data-astro cx="560" cy="110" r="34" />
+      <g class="vista vista--trujillo"><Trujillo /></g>
+      <g class="vista vista--tarapoto"><Tarapoto /></g>
+    </svg>
+  </div>
+  <div class="mandos">
+    <div class="conmutador" role="group" aria-label="Ciudad de la ilustración">
+      <button type="button" data-ciudad-boton="trujillo" aria-pressed="true">Trujillo</button>
+      <button type="button" data-ciudad-boton="tarapoto" aria-pressed="false">Tarapoto</button>
+    </div>
+    <label class="hora">
+      <span>Hora <output data-hora-texto>11:00</output></span>
+      <input type="range" min="6" max="22" step="0.5" value="11" data-hora />
+    </label>
+  </div>
+  <figcaption class="nota" aria-live="polite" data-pie>
+    Trujillo, costa: ventanas altas con reja y muros de color. Ilustración referencial.
+  </figcaption>
+</figure>
+
+<script>import '../scripts/escena';</script>
+
+<style>
+  .escena { --noche: 0; }
+  .escena__marco { border: 2px solid var(--marino); background: var(--marino); padding: 6px; }
+  .escena svg { width: 100%; }
+  .escena :global(.cielo) { fill: color-mix(in oklab, #bfe0e4, #07223b calc(var(--noche) * 100%)); }
+  .escena .astro { fill: color-mix(in oklab, #f2b544, #eef3f7 calc(var(--noche) * 100%)); transition: cx 0.3s, cy 0.3s; }
+  .estrellas { fill: #fff; opacity: calc(var(--noche) * var(--noche) * var(--noche)); }
+  .vista { transition: opacity 0.7s, transform 0.7s; }
+  .vista--tarapoto { opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity 0.7s, transform 0.7s, visibility 0s 0.7s; }
+  .escena[data-ciudad='tarapoto'] .vista--tarapoto { opacity: 1; transform: none; visibility: visible; transition: opacity 0.7s, transform 0.7s; }
+  .escena[data-ciudad='tarapoto'] .vista--trujillo { opacity: 0; transform: translateY(24px); }
+
+  /* la luz del día tiñe todo lo pintado; las ventanas se encienden */
+  .escena :global(.pintura) { filter: brightness(calc(1 - var(--noche) * 0.48)) saturate(calc(1 - var(--noche) * 0.2)); }
+  .escena :global(.luz) { fill: color-mix(in oklab, #7fb4c4, #ffd27a calc(var(--noche) * 100%)); }
+  /* los rótulos cambian de golpe (no a gris) y llevan halo para leerse sobre cualquier fondo */
+  .escena { --oscuro: calc(clamp(0, (var(--noche) - 0.35) * 100, 1) * 100%); }
+  .escena :global(.cota) { font: 600 18px var(--texto); paint-order: stroke; stroke-width: 6px; stroke-linejoin: round; fill: color-mix(in oklab, #0a2e4e, #fff var(--oscuro)); stroke: color-mix(in oklab, #fff, #07223b var(--oscuro)); }
+  .escena :global(.guia) { fill: none; stroke: color-mix(in oklab, #0a2e4e, #fff var(--oscuro)); stroke-width: 1.5; }
+
+  .mandos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1rem; }
+  .hora { display: flex; flex: 1 1 14rem; align-items: center; gap: 0.8rem; font-weight: 600; color: var(--marino); }
+  .hora span { min-width: 6.4rem; font-variant-numeric: tabular-nums; }
+  .hora input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--marino); cursor: pointer; }
+  figcaption { margin-top: 0.5rem; min-height: 2.8em; }
+  @media (max-width: 30rem) {
+    .escena :global(.cota) { font-size: 25px; }
+  }
+  @media (scripting: none) {
+    .mandos { display: none; }
+  }
+</style>

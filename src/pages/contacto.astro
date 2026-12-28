@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { contacto } from '../data/sitio';
+
+const hayCanal = Boolean(contacto.whatsapp || contacto.correo);
+---
+<Base titulo="Contacto | Peru Builds" descripcion="Cuéntale a Peru Builds qué buscas: comprar, vender, alquilar o invertir en Trujillo o Tarapoto.">
+  <section class="ancho intro">
+    <h1>Cuéntanos qué buscas</h1>
+    <p class="entrada">Marca las opciones y arma tu consulta en un minuto. Nada se envía desde esta página.</p>
+    {!hayCanal && <p class="aviso">Estamos habilitando nuestros canales de contacto en línea. Por ahora puedes preparar tu mensaje y copiarlo.</p>}
+  </section>
+
+  <noscript><p class="ancho">Para armar tu consulta aquí necesitas activar JavaScript. Indica si quieres comprar, vender, alquilar o invertir, el tipo de propiedad y la ciudad.</p></noscript>
+
+  <section class="ancho armador" data-armador data-whatsapp={contacto.whatsapp} data-correo={contacto.correo}>
+    <form>
+      <fieldset>
+        <legend>Quiero</legend>
+        {['comprar', 'vender', 'alquilar', 'invertir'].map((v, i) => (
+          <label><input type="radio" name="interes" value={v} checked={i === 0} /><span>{v[0]?.toUpperCase() + v.slice(1)}</span></label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>Tipo de propiedad</legend>
+        {[['departamento', 'Departamento'], ['casa', 'Casa'], ['edificio', 'Edificio residencial'], ['terreno', 'Terreno']].map(([v, n], i) => (
+          <label><input type="radio" name="tipo" value={v} data-frase={`${v === 'casa' ? 'una' : 'un'} ${n?.toLowerCase()}`} checked={i === 0} /><span>{n}</span></label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>Ciudad</legend>
+        {['Trujillo', 'Tarapoto'].map((c, i) => (
+          <label><input type="radio" name="ciudad" value={c} checked={i === 0} /><span>{c}</span></label>
+        ))}
+      </fieldset>
+      <label class="campo">Tu nombre (opcional)<input type="text" name="nombre" autocomplete="name" maxlength="60" /></label>
+      <label class="campo">Algo más que debamos saber (opcional)<textarea name="detalle" rows="3" maxlength="400"></textarea></label>
+    </form>
+
+    <div class="hoja">
+      <h2>Tu mensaje</h2>
+      <p data-mensaje>Hola, Peru Builds. Quiero comprar un departamento en Trujillo.</p>
+      <div class="acciones">
+        <a class="boton boton--claro" data-enviar-wa hidden target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+        <a class="boton boton--claro" data-enviar-correo hidden>Enviar por correo</a>
+        <button class="boton boton--claro" type="button" data-copiar>Copiar mensaje</button>
+      </div>
+      <p class="estado" role="status" data-estado></p>
+      <p class="sede">Sede central: Trujillo, Perú. En expansión: Tarapoto.</p>
+    </div>
+  </section>
+</Base>
+
+<script>import '../scripts/contacto';</script>
+
+<style>
+  .intro { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+  .intro p { margin-top: 1rem; }
+  .aviso { border-left: 6px solid var(--ocre); padding: 0.6rem 1rem; background: var(--cal-2); }
+  .armador { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; padding-bottom: clamp(4rem, 8vw, 7rem); }
+  form { display: grid; gap: 1.6rem; }
+  fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  legend { font: 650 1.2rem var(--titulo); color: var(--marino); margin-bottom: 0.6rem; }
+  fieldset label { position: relative; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  fieldset span { display: inline-flex; align-items: center; min-height: 46px; padding: 0.4rem 1.1rem; border: 2px solid var(--marino); border-radius: 3px; font-weight: 600; color: var(--marino); }
+  fieldset input:checked + span { background: var(--marino); color: #fff; }
+  fieldset input:focus-visible + span { outline: 3px solid var(--ocre); outline-offset: 3px; }
+  .campo { display: grid; gap: 0.4rem; font-weight: 600; }
+  .campo input, .campo textarea { width: 100%; min-height: 48px; padding: 0.7rem 0.9rem; border: 2px solid var(--linea); border-bottom-color: var(--marino); background: #fffdf8; font-weight: 400; }
+  .hoja { position: sticky; top: 1.5rem; background: var(--marino); color: #e3ecf3; padding: clamp(1.4rem, 3vw, 2.5rem); }
+  .hoja h2 { color: var(--ocre); font-size: 1.3rem; letter-spacing: 0; }
+  [data-mensaje] { margin-top: 1rem; font: 500 1.5rem/1.35 var(--titulo); color: #fff; white-space: pre-line; overflow-wrap: anywhere; }
+  .hoja [hidden] { display: none; }
+  .estado { min-height: 1.6em; margin-top: 0.8rem; }
+  .sede { border-top: 1px solid rgb(255 255 255 / 0.22); padding-top: 1rem; margin-top: 0.5rem; font-size: 0.95rem; }
+  @media (max-width: 52rem) { .armador { grid-template-columns: 1fr; } .hoja { position: static; } }
+  @media (scripting: none) { .armador { display: none; } }
+</style>
