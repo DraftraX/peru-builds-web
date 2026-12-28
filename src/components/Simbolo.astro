@@ -1,0 +1,6 @@
+---
+import { simbolos } from '../data/sitio';
+interface Props { nombre: string; }
+const { nombre } = Astro.props;
+---
+<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d={simbolos[nombre]} /></svg>

@@ -1,0 +1,53 @@
+---
+import { contacto } from '../data/sitio';
+const hayCanal = Boolean(contacto.whatsapp || contacto.correo);
+const opciones = {
+  interes: [['comprar', 'Comprar una propiedad'], ['vender', 'Vender una propiedad'], ['alquilar', 'Alquilar una propiedad'], ['invertir', 'Invertir']],
+  tipo: [['un departamento', 'Departamento', 'departamento'], ['una casa', 'Casa', 'casa'], ['un edificio residencial', 'Edificio residencial', 'edificio'], ['un terreno', 'Terreno', 'terreno']],
+};
+---
+<dialog class="hablemos" data-panel aria-labelledby="hablemos-titulo" data-whatsapp={contacto.whatsapp} data-correo={contacto.correo}>
+  <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+  <h2 id="hablemos-titulo">Hablemos</h2>
+  <p>Hola. Te estábamos esperando. Elige qué necesitas y arma tu consulta.</p>
+  {!hayCanal && <p class="aviso">Estamos habilitando nuestros canales en línea. Por ahora copia tu mensaje; esta página no lo envía.</p>}
+  <form method="dialog">
+    <label>Tu nombre<input name="nombre" autocomplete="name" maxlength="60" /></label>
+    <label>Estoy interesado en<select name="interes">{opciones.interes.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>
+    <label>Tipo de propiedad<select name="tipo">{opciones.tipo.map(([v, n, k]) => <option value={v} data-tipo={k}>{n}</option>)}</select></label>
+    <label>Ciudad<select name="ciudad"><option>Trujillo</option><option>Tarapoto</option></select></label>
+    <label class="ancha">¿Qué estás buscando?<textarea name="detalle" rows="3" maxlength="400"></textarea></label>
+  </form>
+  <div class="mensaje">
+    <h3>Tu mensaje</h3>
+    <p data-mensaje></p>
+    <div class="acciones">
+      <a class="boton" data-wa hidden target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+      <a class="boton" data-mail hidden>Enviar por correo</a>
+      <button class="boton" type="button" data-copiar>Copiar mensaje</button>
+    </div>
+    <p role="status" data-estado></p>
+  </div>
+</dialog>
+
+<style>
+  .hablemos { margin: 0 0 0 auto; width: min(46rem, 100vw); max-width: none; height: 100dvh; max-height: none; border: 0; padding: clamp(1.5rem, 4vw, 3.5rem); background: #fff; color: var(--tinta); overflow: auto; }
+  .hablemos::backdrop { background: rgb(6 20 33 / 0.6); }
+  .hablemos[open] { animation: entrar 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes entrar { from { transform: translateX(12%); opacity: 0; } }
+  .cerrar { position: absolute; right: 1rem; top: 1rem; width: 48px; height: 48px; border: 0; border-radius: 6px; background: #000; color: #fff; font-size: 1.6rem; cursor: pointer; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 0.6rem; padding-right: 4rem; }
+  .aviso { margin-top: 1rem; background: var(--gris); padding: 0.8rem 1rem; border-radius: 6px; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.8rem 0; }
+  label { display: grid; gap: 0.35rem; font-weight: 600; }
+  .ancha { grid-column: 1 / -1; }
+  input, select, textarea { width: 100%; min-height: 50px; padding: 0.6rem 0.8rem; border: 1px solid #8fa1ae; border-radius: 6px; background: #fff; font-weight: 400; }
+  .mensaje { background: var(--marino); color: #fff; border-radius: 6px; padding: 1.5rem; }
+  h3 { color: #7fd0e2; font-size: 1.05rem; }
+  [data-mensaje] { font: 500 1.25rem/1.4 var(--titulo); white-space: pre-line; overflow-wrap: anywhere; margin: 0.6rem 0 1.2rem; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .acciones .boton { background: #fff; color: var(--marino); }
+  .acciones [hidden] { display: none; }
+  [role='status'] { min-height: 1.6em; margin-top: 0.6rem; }
+  @media (max-width: 34rem) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,45 +1,174 @@
 ---
 import Base from '../layouts/Base.astro';
-import Escena from '../components/Escena.astro';
-import Intencion from '../components/Intencion.astro';
-import Calle from '../components/Calle.astro';
-import Relieve from '../components/Relieve.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Portada from '../components/Portada.astro';
+import Titular from '../components/Titular.astro';
+import Aledanos from '../components/Aledanos.astro';
+import Simulador from '../components/Simulador.astro';
+import Hablemos from '../components/Hablemos.astro';
+import Simbolo from '../components/Simbolo.astro';
+import { datos, enfoque, secciones, servicios, simbolos } from '../data/sitio';
 ---
-<Base titulo="Peru Builds | Inmobiliaria en Trujillo y Tarapoto" descripcion="Compra, venta y alquiler de propiedades en el Perú con asesoría personalizada. Sede central en Trujillo y en expansión en Tarapoto.">
-  <section class="ancho portada">
-    <div>
-      <h1>Tu espacio, tu inversión, <em>tu futuro.</em></h1>
-      <p class="entrada">Compra, venta y alquiler de propiedades. Desde Trujillo, y ahora creciendo en Tarapoto.</p>
-      <div class="acciones">
-        <a class="boton" href="/contacto/">Contar lo que busco</a>
-        <a class="boton boton--borde" href="#necesitas">Ver cómo ayudamos</a>
+<Base titulo="Inmobiliaria en Trujillo, Perú | Peru Builds" descripcion="Compra, venta y alquiler de departamentos, casas y terrenos en Trujillo y Tarapoto. Vistas aéreas de 360° y simulador de cuota.">
+  <Cabecera />
+  <main id="contenido">
+    <Portada />
+    <Aledanos />
+
+    <section class="proyecto" id="proyecto">
+      <Titular antes="nuestro" lineas={['proyecto']} />
+      <figure>
+        <img src="/marca/proyecto-trujillo.svg" width="1600" height="900" alt="Ilustración referencial de edificios residenciales" loading="lazy" />
+        <figcaption>
+          <h3>Trujillo, Perú</h3>
+          <p>Sede central de Peru Builds</p>
+          <ul><li>Trujillo</li><li>Residencial</li></ul>
+        </figcaption>
+      </figure>
+      <button class="boton" type="button" data-hablemos data-interes="comprar" data-ciudad="Trujillo">Solicitar información</button>
+    </section>
+
+    <section class="acerca" id="nosotros">
+      <div>
+        <h2>Acerca de Peru Builds</h2>
+        <p>Peru Builds es una empresa inmobiliaria especializada en la compra, venta y alquiler de propiedades en el Perú. Brindamos asesoría confiable y personalizada para ayudarte a encontrar el terreno, casa o inversión ideal.</p>
+        <p>Nuestra sede central está en Trujillo y estamos comenzando nuestra expansión en Tarapoto.</p>
+        <button class="flecha" type="button" data-hablemos>Contáctanos</button>
       </div>
+      <img src="/marca/acerca.svg" width="900" height="900" alt="Ilustración referencial de un edificio visto desde una sala" loading="lazy" />
+    </section>
+
+    <section class="datos" aria-label="Peru Builds en breve">
+      <ul data-carril tabindex="0" aria-label="Datos de la empresa, se desliza de lado">
+        {datos.map(([k, v]) => <li><span>{k}</span><strong>{v}</strong></li>)}
+      </ul>
+      <div class="mando">
+        <button type="button" data-izq aria-label="Anterior">←</button>
+        <button type="button" data-der aria-label="Siguiente">→</button>
+        <i aria-hidden="true"><b data-avance></b></i>
+      </div>
+      <blockquote>
+        <img src="/marca/symbol.navy.svg" width="556" height="556" alt="" loading="lazy" />
+        <div>
+          <p>Te acompañamos en cada paso para que encuentres el terreno, la casa o la inversión ideal, con asesoría confiable y personalizada.</p>
+          <footer>Peru Builds, Trujillo</footer>
+        </div>
+      </blockquote>
+    </section>
+
+    <section class="servicios" id="servicios">
+      <h2>Servicios de Peru Builds</h2>
+      <p>Te acompañamos en la compra, venta y alquiler de departamentos, casas, edificios residenciales y terrenos, con asesoría confiable y personalizada en cada etapa de tu decisión.</p>
+      <ul data-aparece>
+        {servicios.map((s, i) => (
+          <li><button type="button" data-hablemos data-interes={s.interes}><span class={`cuadro c${i}`}><Simbolo nombre={s.simbolo} /></span>{s.nombre}</button></li>
+        ))}
+      </ul>
+    </section>
+
+    <Titular antes="nuestro" lineas={['enfoque', 'inmobiliario']} />
+    <div class="enfoque">
+      {enfoque.map((e, i) => (
+        <article class={`p${i}`}>
+          <div class="letra">
+            <h3>{e.titulo}</h3>
+            <p>{e.texto}</p>
+            <button class="flecha" type="button" data-hablemos data-interes={e.interes} data-tipo={e.tipo}>Consultar</button>
+          </div>
+          <div class="figura">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs><clipPath id={`forma-${i}`}><path clip-rule="evenodd" d={simbolos[e.simbolo]} /></clipPath></defs>
+              <path class="sombra" fill-rule="evenodd" d={simbolos[e.simbolo]} />
+              <image href={`/360/${e.foto}-vista.webp`} x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path={`url(#forma-${i})`} />
+            </svg>
+          </div>
+        </article>
+      ))}
     </div>
-    <Escena />
-  </section>
 
-  <section class="ancho seccion" id="necesitas">
-    <h2>¿Qué necesitas hacer?</h2>
-    <Intencion />
-  </section>
+    <Simulador />
 
-  <section class="ancho seccion calle-seccion">
-    <h2>Una calle, cuatro formas de empezar</h2>
-    <p class="entrada">Departamentos, casas, edificios residenciales y terrenos.</p>
-    <Calle />
-  </section>
+    <section class="llamado">
+      <div>
+        <h2>¿Buscas departamento, casa o una inversión?</h2>
+        <p>Cuéntanos qué necesitas y te acompañamos a encontrar la propiedad o la oportunidad ideal. Atendemos desde Trujillo y estamos comenzando a trabajar en Tarapoto.</p>
+        <button class="boton" type="button" data-hablemos>Contáctanos</button>
+      </div>
+      <img src="/marca/contacto.svg" width="900" height="700" alt="" loading="lazy" />
+    </section>
+  </main>
 
-  <section class="ancho seccion">
-    <h2>De la costa a la selva</h2>
-    <p class="entrada">Nuestra sede está en Trujillo. Estamos llevando la asesoría a Tarapoto, en la región San Martín.</p>
-    <Relieve />
-  </section>
+  <footer class="pie">
+    <img src="/logo-blanco.svg" width="219" height="48" alt="Peru Builds" />
+    <nav aria-label="Pie de página"><ul>{secciones.map((s) => <li><a href={`#${s.id}`}>{s.nombre}</a></li>)}</ul></nav>
+    <p>© {new Date().getFullYear()} Peru Builds. Trujillo, Perú.</p>
+    <p><a href="https://archity.pe">Sitio hecho por Archity</a></p>
+  </footer>
+  <Hablemos />
+  <script>import '../scripts/sitio';</script>
 </Base>
 
 <style>
-  .portada { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
-  h1 em { font-style: normal; color: var(--mar-texto); display: block; }
-  .entrada { margin-top: 1.2rem; }
-  .calle-seccion { border-block: 1px solid var(--linea); }
-  @media (max-width: 58rem) { .portada { grid-template-columns: 1fr; } }
+  .proyecto { background: #fff; padding-bottom: clamp(3rem, 6vw, 6rem); text-align: center; }
+  figure { position: relative; margin: 0 var(--margen) 2.5rem; border-radius: 6px; overflow: hidden; background: #dbe7ed; }
+  figure img { width: 100%; height: clamp(24rem, 74vh, 46rem); object-fit: cover; }
+  figcaption { position: absolute; inset: auto 0 0; padding: 7rem clamp(1.2rem, 3vw, 3rem) 2rem; text-align: left; color: #fff; background: linear-gradient(transparent, rgb(6 24 42 / 0.92)); }
+  figcaption h3 { color: #fff; font-size: clamp(1.7rem, 3vw, 2.8rem); }
+  figcaption ul { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+  figcaption li { background: #d8ecf3; color: var(--marino); font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .acerca { background: linear-gradient(#fff 70%, var(--gris) 70%); padding: clamp(2rem, 5vw, 5rem) var(--margen) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(2rem, 9vw, 10rem); }
+  .acerca h2, .servicios h2, .llamado h2 { font-size: clamp(2.2rem, 4.4vw, 4.2rem); margin-bottom: 1.8rem; }
+  .acerca p { margin-bottom: 1.2rem; max-width: 44ch; }
+  .acerca img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+  .datos { background: var(--gris); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem) var(--margen); overflow: hidden; }
+  .datos ul { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: var(--margen); }
+  .datos li { flex: 0 0 min(26rem, 78vw); scroll-snap-align: start; background: #fff; border-radius: 6px; padding: 2.4rem 2.4rem 2rem; display: grid; gap: 4.5rem; }
+  .datos li span { font-weight: 600; font-size: 0.95rem; }
+  .datos li strong { font: 600 clamp(2.2rem, 3.8vw, 3.6rem)/1 var(--titulo); color: #000; }
+  .mando { display: flex; align-items: center; gap: 0.8rem; margin: 1.8rem var(--margen) 0 0; }
+  .mando button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid #5d6b76; background: none; font-size: 1.2rem; cursor: pointer; }
+  .mando button:disabled { opacity: 0.35; cursor: default; }
+  .mando i { flex: 1; height: 2px; background: #c4cfd6; margin-left: 1rem; overflow: hidden; }
+  .mando b { display: block; height: 100%; background: var(--marino); transform-origin: left; transform: scaleX(var(--a, 0.4)); }
+  blockquote { margin: clamp(4rem, 8vw, 8rem) var(--margen) 0 clamp(0rem, 6vw, 6rem); display: grid; grid-template-columns: clamp(80px, 12vw, 180px) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: start; }
+  blockquote p { font: 600 clamp(1.5rem, 3vw, 2.9rem)/1.25 var(--titulo); color: #000; max-width: 26ch; }
+  blockquote footer { margin-top: 1.4rem; }
+  .servicios { background: #fff; padding: clamp(4rem, 9vw, 8rem) var(--margen) clamp(1rem, 3vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); gap: 1rem clamp(2rem, 12vw, 14rem); }
+  .servicios ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .servicios button { width: 100%; background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; color: var(--marino); }
+  .cuadro { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; color: #fff; margin-bottom: 1rem; transition: transform 0.3s; }
+  .cuadro svg { width: 56%; }
+  .servicios button:hover .cuadro { transform: translateY(-6px); }
+  .c0, .p0 { background: #155f78; } .c1, .p4 { background: #2b4a60; } .c2 { background: #1f8eaa; } .c3 { background: #43809a; } .c4 { background: #5d6b76; }
+  .p1 { background: #3d6b82; } .p2 { background: #5f6a73; } .p3 { background: #14758e; }
+  :global(.js) [data-aparece] li { transform: translateY(calc(40px + var(--i, 0) * 26px)); opacity: 0; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s; transition-delay: calc(var(--i, 0) * 70ms); }
+  [data-aparece] li:nth-child(2) { --i: 1; } [data-aparece] li:nth-child(3) { --i: 2; } [data-aparece] li:nth-child(4) { --i: 3; } [data-aparece] li:nth-child(5) { --i: 4; }
+  :global(.js) [data-aparece].visto li { transform: none; opacity: 1; }
+  .enfoque { background: var(--marino); }
+  .enfoque article { position: sticky; top: calc(var(--alto) * var(--pila, 0)); min-height: 92vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: #fff; }
+  .letra { background: var(--marino); padding: calc(var(--alto) + 3rem) clamp(1.5rem, 6vw, 6rem) 4rem var(--margen); }
+  .letra h3 { color: #fff; font-size: clamp(1.8rem, 3.2vw, 3.2rem); margin-bottom: 1.2rem; }
+  .letra p { max-width: 42ch; margin-bottom: 1.4rem; }
+  .letra .flecha { color: #fff; }
+  .figura { display: grid; place-items: center; padding: calc(var(--alto) + 1rem) 6.5rem 2rem 2rem; }
+  .figura svg { width: min(100%, 74vh); overflow: visible; }
+  .sombra { fill: rgb(255 255 255 / 0.16); transform: translate(5px, 5px); }
+  .llamado { background: #cfe5ee; padding: clamp(3.5rem, 7vw, 6rem) var(--margen); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .llamado p { margin-bottom: 1.8rem; }
+  .llamado img { width: 100%; height: auto; border-radius: 6px; }
+  @media (min-width: 60.01rem) { .llamado, .acerca { padding-right: calc(var(--margen) + 5.5rem); } }
+  .pie { background: var(--marino); color: #dfe9f0; padding: 3.5rem var(--margen) 5rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: center; font-size: 0.95rem; }
+  .pie ul { display: flex; flex-wrap: wrap; gap: 0 1.8rem; }
+  .pie a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 52rem) {
+    .acerca, .servicios, .llamado { grid-template-columns: minmax(0, 1fr); }
+    .servicios ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    blockquote { grid-template-columns: minmax(0, 1fr); margin-left: 0; }
+    .enfoque article { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100svh; }
+    .letra { background: none; padding: calc(var(--alto) + 1.5rem) var(--margen) 1rem; }
+    .figura { padding: 1rem var(--margen) 5rem; }
+    .figura svg { width: min(78%, 38vh); }
+    .pie { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .enfoque article { position: static; } }
 </style>

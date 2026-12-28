@@ -1,0 +1,62 @@
+---
+import { lugares } from '../data/sitio';
+const ciudades = [...new Set(lugares.map((l) => l.ciudad))];
+---
+<section class="aledanos" id="aledanos">
+  <h2>Aledaños</h2>
+  <p>Mira el entorno desde el aire antes de visitarlo. Son vistas de 360° tomadas con dron en San Martín.</p>
+  <div class="filtros" role="group" aria-label="Filtrar lugares" data-filtros>
+    <button type="button" aria-pressed="true" data-ciudad="">Todos</button>
+    {ciudades.map((c) => <button type="button" aria-pressed="false" data-ciudad={c}>{c}</button>)}
+  </div>
+  <ul data-lugares>
+    {lugares.map((l, i) => (
+      <li data-ciudad={l.ciudad} class:list={{ extra: i > 3 }}>
+        <a href={`/360/${l.id}.jpg`} data-pano={l.id} data-titulo={`${l.nombre}, ${l.ciudad}`}>
+          <img src={`/360/${l.id}-vista.webp`} width="900" height="900" alt="" loading="lazy" />
+          <span class="pie"><b>{l.ciudad} · 360°</b><strong>{l.nombre}</strong></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <button class="boton" type="button" data-mas>Ver más lugares</button>
+</section>
+
+<dialog class="visor" data-visor aria-labelledby="visor-titulo">
+  <div class="barra">
+    <h2 id="visor-titulo"></h2>
+    <button type="button" data-anterior aria-label="Lugar anterior">←</button>
+    <button type="button" data-siguiente aria-label="Lugar siguiente">→</button>
+    <button type="button" data-copiar-enlace>Copiar enlace</button>
+    <button type="button" data-cerrar aria-label="Cerrar vista">×</button>
+  </div>
+  <div class="escena" data-escena></div>
+  <p role="status" data-visor-estado></p>
+</dialog>
+
+<style>
+  .aledanos { background: #fff; padding: clamp(4rem, 9vw, 8rem) var(--margen) clamp(3rem, 6vw, 5rem); text-align: center; }
+  h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+  .aledanos > p { margin: 1rem auto 2rem; max-width: 46ch; }
+  .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+  .filtros button { min-height: 44px; padding: 0 1.1rem; border: 1px solid #b9c6cf; border-radius: 6px; background: #fff; color: var(--marino); font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+  .filtros button[aria-pressed='true'] { background: var(--marino); border-color: var(--marino); color: #fff; }
+  ul { max-width: 80rem; margin: 0 auto 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; text-align: left; }
+  li a { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--marino); }
+  li img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  li a:hover img { transform: scale(1.04); }
+  .pie { position: absolute; inset: auto 0 0; padding: 4.5rem 1.5rem 1.3rem; background: linear-gradient(transparent, rgb(6 20 33 / 0.8)); color: #fff; display: grid; justify-items: start; gap: 0.35rem; }
+  .pie b { background: #d8ecf3; color: var(--marino); font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 3px; }
+  .pie strong { font: 600 1.35rem var(--titulo); }
+  :global(.js) .aledanos:not(.todos) .extra { display: none; }
+  li[hidden] { display: none; }
+  .visor { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; padding: 0; background: var(--marino); color: #fff; }
+  .visor[open] { display: flex; flex-direction: column; }
+  .barra { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem var(--margen); }
+  .barra h2 { color: #fff; font-size: clamp(1rem, 2vw, 1.5rem); margin-right: auto; }
+  .barra button { min-width: 46px; min-height: 46px; border: 0; border-radius: 6px; background: #14758e; color: #fff; font-weight: 600; padding: 0 0.9rem; cursor: pointer; font-size: 1.05rem; }
+  .barra [data-copiar-enlace] { font-size: 0.9rem; }
+  .escena { flex: 1; min-height: 0; }
+  .visor p { padding: 0.5rem var(--margen); min-height: 2.6rem; max-width: none; font-size: 0.92rem; }
+  @media (max-width: 40rem) { ul { grid-template-columns: 1fr; } .barra { flex-wrap: wrap; } .barra h2 { flex-basis: 100%; } }
+</style>

@@ -1,0 +1,75 @@
+---
+import { hueco } from '../data/hueco';
+const fotos = ['plaza-alto-tarapoto', 'aeropuerto-tarapoto', 'plaza-lamas'];
+---
+<!-- La portada se cierra dentro de la B del logotipo mientras se baja -->
+<section class="portada" data-portada>
+  <div class="marco">
+    <div class="fotos" data-fotos>
+      {fotos.map((f, i) => <img src={`/360/portada-${f}.webp`} width="1920" height="1080" alt="" class:list={{ activa: i === 0 }} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />)}
+    </div>
+    <div class="velo" aria-hidden="true"></div>
+    <div class="faceta faceta--a" aria-hidden="true"></div>
+    <div class="faceta faceta--b" aria-hidden="true"></div>
+    <svg class="techos techos--a" viewBox="0 0 120 84" aria-hidden="true"><path d="M48 34L84 4L120 34V52L84 22L48 52zM0 66L36 36L72 66V84L36 54L0 84z" /></svg>
+    <svg class="techos techos--b" viewBox="0 0 72 48" aria-hidden="true"><path d="M0 30L36 0L72 30V48L36 18L0 48z" /></svg>
+    <div class="texto">
+      <h1>Departamentos, casas y oportunidades de inversión</h1>
+      <ul><li>Trujillo</li><li>Tarapoto</li></ul>
+    </div>
+    <a class="bajar" href="#lema" aria-label="Seguir bajando"><svg viewBox="0 0 72 48" aria-hidden="true"><path d="M0 0L36 30L72 0V18L36 48L0 18z" /></svg></a>
+    <button class="pausa" type="button" data-pausa aria-pressed="false">Pausar fotos</button>
+    <svg class="hueco" aria-hidden="true"><path data-hueco fill="#0a2e4e" fill-rule="evenodd" d={hueco} /></svg>
+    <div class="cierre" aria-hidden="true">
+      <img class="peru" src="/marca/planet.peru.svg" width="64" height="20" alt="" />
+      <img class="b" src="/marca/symbol.white.svg" width="556" height="556" alt="" />
+      <img class="builds" src="/marca/planet.builds.svg" width="89" height="20" alt="" />
+    </div>
+  </div>
+</section>
+<section class="lema" id="lema"><p>Tu espacio, tu inversión, tu futuro</p></section>
+
+<style>
+  .portada { height: 260vh; background: var(--marino); --b: clamp(76px, 11vw, 168px); }
+  .marco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; color: #fff; }
+  .fotos, .velo { position: absolute; inset: 0; }
+  .fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s; }
+  .fotos .activa { opacity: 1; animation: acercar 9s linear both; }
+  @keyframes acercar { to { transform: scale(1.07); } }
+  .velo { background: linear-gradient(90deg, rgb(6 20 33 / 0.74), rgb(6 20 33 / 0.3) 60%, rgb(6 20 33 / 0.38)); }
+  .faceta { position: absolute; background: rgb(200 220 232 / 0.16); backdrop-filter: blur(9px); opacity: calc(1 - var(--p, 0) * 6); }
+  .faceta--a { left: 0; bottom: 0; width: min(58vw, 105vh); height: 86%; clip-path: polygon(0 0, 100% 62%, 62% 100%, 0 100%); }
+  .faceta--b { right: 12%; top: 0; width: 32vw; height: 40%; clip-path: polygon(0 0, 100% 0, 56% 100%); }
+  .techos { position: absolute; fill: #fff; opacity: calc(1 - var(--p, 0) * 6); }
+  .techos--a { width: clamp(84px, 9.5vw, 148px); right: 20%; top: 21%; }
+  .techos--b { width: clamp(52px, 6vw, 92px); right: 7%; bottom: 23%; }
+  .texto { position: absolute; left: 20.8%; top: 50%; transform: translateY(calc(-56% - var(--p, 0) * 120px)); opacity: calc(1 - var(--p, 0) * 6); width: min(41rem, 60vw); }
+  h1 { color: #fff; font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: 1.14; font-weight: 600; letter-spacing: -0.015em; }
+  .texto ul { display: flex; gap: 2.4rem; margin-top: 2rem; font: 600 0.95rem var(--cuerpo); }
+  .texto li { display: flex; align-items: center; gap: 0.6rem; }
+  .texto li::before { content: ''; width: 9px; height: 9px; border: 2px solid #fff; transform: rotate(45deg); }
+  .bajar { position: absolute; left: 8.6%; bottom: 6%; width: 72px; padding: 6px; opacity: calc(1 - var(--p, 0) * 6); }
+  .bajar svg { fill: #fff; width: 100%; }
+  .pausa { position: absolute; right: 6.5rem; bottom: 1.2rem; min-height: 44px; border: 0; background: none; color: #fff; font: 600 0.88rem var(--cuerpo); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; opacity: calc(1 - var(--p, 0) * 6); }
+  .cerrada :is(.pausa, .bajar) { visibility: hidden; }
+  .hueco { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  .cerrando .hueco { visibility: visible; }
+  .cierre { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 2vw, 2rem); background: var(--marino); opacity: var(--c, 0); pointer-events: none; }
+  .cierre img { height: auto; }
+  .cierre .b { width: var(--b); }
+  .cierre .peru { width: calc(var(--b) * 1.56); transform: translateX(calc((1 - var(--c, 0)) * 60px)); }
+  .cierre .builds { width: calc(var(--b) * 2.18); transform: translateX(calc((1 - var(--c, 0)) * -60px)); }
+  .lema { background: var(--marino); color: #fff; min-height: 52vh; display: grid; place-items: center; text-align: center; padding: 3rem var(--margen) 7rem; }
+  .lema p { font: 600 clamp(1.7rem, 3.4vw, 3rem)/1.2 var(--titulo); max-width: 20ch; }
+  @media (max-width: 60rem) {
+    .portada { --b: clamp(58px, 13vw, 120px); }
+    .texto { left: var(--margen); right: var(--margen); width: auto; top: auto; bottom: 21%; transform: translateY(calc(var(--p, 0) * -120px)); }
+    .bajar { left: calc(var(--margen) - 6px); bottom: 5%; width: 60px; }
+    .pausa { right: auto; left: 7rem; bottom: 5%; }
+    .faceta--a { width: 100%; height: 70%; }
+    .faceta--b { width: 60vw; right: 0; }
+    .techos--a { right: 6%; top: 15%; }
+    .techos--b { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .portada { height: auto; } .fotos .activa { animation: none; } .cierre, .hueco { display: none; } }
+</style>

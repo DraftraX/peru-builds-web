@@ -1,0 +1,46 @@
+---
+import { secciones } from '../data/sitio';
+---
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera" data-cabecera>
+  <a class="marca" href="/"><img src="/logo-blanco.svg" width="219" height="48" alt="Peru Builds, inicio" /></a>
+  <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-menu><i></i><i></i></button>
+  <nav class="enlaces" aria-label="Principal"><ul>{secciones.map((s) => <li><a href={`#${s.id}`}>{s.nombre}</a></li>)}</ul></nav>
+</header>
+<nav class="menu" id="menu" aria-label="Menú" hidden>
+  <ul>{secciones.map((s) => <li><a href={`#${s.id}`}>{s.nombre}</a></li>)}<li><button type="button" data-hablemos>Contacto</button></li></ul>
+  <p>Trujillo, Tarapoto</p>
+</nav>
+<button class="lengueta" type="button" data-hablemos><span>Hablemos</span></button>
+
+<style>
+  .cabecera { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; height: var(--alto); pointer-events: none; }
+  .cabecera > * { pointer-events: auto; }
+  .cabecera::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--margen) + 215px); background: var(--marino); transform: translateY(-101%); transition: transform 0.35s; }
+  .cabecera.fija::before { transform: none; }
+  .marca { position: relative; display: flex; align-items: center; min-height: 48px; margin-left: var(--margen); width: 215px; }
+  .marca img { width: 140px; }
+  .hamburguesa { position: relative; width: 88px; height: 100%; border: 0; background: #000; cursor: pointer; display: grid; place-content: center; gap: 6px; }
+  .hamburguesa i { display: block; width: 30px; height: 3px; background: #fff; transition: transform 0.25s; }
+  .hamburguesa[aria-expanded='true'] i:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .hamburguesa[aria-expanded='true'] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  .enlaces { margin-left: 2.4rem; transition: opacity 0.25s, visibility 0.25s; }
+  .enlaces ul { display: flex; gap: 2rem; }
+  .enlaces a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-size: 0.94rem; }
+  .enlaces a:hover { text-decoration: underline; }
+  .fija .enlaces { opacity: 0; visibility: hidden; }
+  .menu { position: fixed; inset: 0; z-index: 25; background: var(--marino); color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; padding: var(--alto) var(--margen) 2rem; overflow: auto; }
+  .menu[hidden] { display: none; }
+  .menu a, .menu button { font: 600 clamp(2rem, 6.4vh, 4.2rem)/1.25 var(--titulo); color: #fff; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+  .menu a:hover, .menu button:hover { color: #7fd0e2; }
+  .lengueta { position: fixed; top: 0; right: 0; z-index: 28; width: 88px; height: 232px; border: 0; border-radius: 0 0 0 6px; background: #14758e; color: #fff; font: 600 1rem var(--cuerpo); cursor: pointer; transition: background-color 0.2s; }
+  .lengueta:hover { background: #0f5f74; }
+  .lengueta span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); margin: auto; }
+  @media (max-width: 60rem) {
+    .enlaces { display: none; }
+    .cabecera { justify-content: space-between; }
+    .cabecera::before { width: 100%; }
+    .lengueta { top: auto; bottom: 0; width: auto; height: 52px; padding: 0 1.5rem; border-radius: 6px 0 0 0; }
+    .lengueta span { writing-mode: horizontal-tb; transform: none; }
+  }
+</style>

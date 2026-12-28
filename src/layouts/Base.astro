@@ -1,13 +1,12 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/figtree';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-600.css';
 import '../styles/base.css';
-import { paginas } from '../data/sitio';
 
 interface Props { titulo: string; descripcion: string; }
 const { titulo, descripcion } = Astro.props;
-const ruta = Astro.url.pathname;
-const url = new URL(ruta, Astro.site);
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="es-PE">
@@ -29,37 +28,5 @@ const url = new URL(ruta, Astro.site);
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
-    <header class="cabecera">
-      <div class="ancho cabecera__fila">
-        <a class="marca" href="/"><img src="/logo.svg" width="219" height="48" alt="Peru Builds, inicio" /></a>
-        <nav aria-label="Principal">
-          <ul>
-            {paginas.slice(1).map((p) => (
-              <li><a href={p.href} aria-current={ruta === p.href ? 'page' : undefined}>{p.nombre}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main id="contenido"><slot /></main>
-    <footer class="pie">
-      <div class="ancho pie__rejilla">
-        <div>
-          <img src="/logo-blanco.svg" width="219" height="48" alt="Peru Builds" />
-          <p class="pie__lema">Tu espacio, tu inversión, tu futuro.</p>
-        </div>
-        <nav aria-label="Pie de página">
-          <ul>{paginas.map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul>
-        </nav>
-        <p>Sede central: Trujillo, Perú<br />En expansión: Tarapoto, Perú</p>
-      </div>
-      <div class="ancho pie__legal">
-        <p>© {new Date().getFullYear()} Peru Builds</p>
-        <p><a href="https://archity.pe">Sitio hecho por Archity</a></p>
-      </div>
-    </footer>
-    <script>import '../scripts/trazos';</script>
-  </body>
+  <body><slot /></body>
 </html>
