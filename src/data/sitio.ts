@@ -1,7 +1,7 @@
 // Canales de contacto. Al completarlos, los botones de envío aparecen solos.
 export const contacto = {
-  whatsapp: '', // solo dígitos con código de país, ej. 51XXXXXXXXX
-  correo: '',
+  whatsapp: '51940771896', // solo dígitos con código de país, ej. 51XXXXXXXXX
+  correo: 'contacto@archity.pe',
 };
 
 export const secciones = [
